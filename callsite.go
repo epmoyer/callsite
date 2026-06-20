@@ -28,7 +28,7 @@ func SprintfContext(format string, a ...interface{}) string {
 //
 // The prefix has the form "file.go:42:pkg.Func()::".
 func ErrorfContext(format string, a ...interface{}) error {
-	// Pass 1 to account for the indirection through SprintfContext itself.
+	// Pass 1 to account for the indirection through ErrorfContext itself.
 	return errors.New(fmt.Sprintf(getContextOfCaller(1)+format, a...))
 }
 
